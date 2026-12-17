@@ -1,6 +1,6 @@
 {
-  "name": "notasalx",
-  "productName": "NotasALX",
+  "name": "notalx",
+  "productName": "NotaLX",
   "version": "1.0.0",
   "description": "Aplicación personal de notas offline para Windows con SQLite FTS5, diagramas Mermaid, lienzo vectorial, TODOs, recordatorios nativos y grafo de relaciones.",
   "main": "src/main/main.js",
@@ -21,8 +21,8 @@
     "electron-builder": "^25.1.8"
   },
   "build": {
-    "appId": "com.notasalx.app",
-    "productName": "NotasALX",
+    "appId": "com.notalx.app",
+    "productName": "NotaLX",
     "asar": true,
     "asarUnpack": [
       "node_modules/better-sqlite3/**"
@@ -55,13 +55,13 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "NotasALX",
+      "shortcutName": "NotaLX",
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "artifactName": "NotasALX-Setup-${version}.exe"
+      "artifactName": "NotaLX-Setup-${version}.exe"
     },
     "portable": {
-      "artifactName": "NotasALX-Portable-${version}.exe"
+      "artifactName": "NotaLX-Portable-${version}.exe"
     }
   }
 }

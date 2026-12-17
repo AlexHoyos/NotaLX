@@ -14,7 +14,7 @@ function createWindow() {
     height: 860,
     minWidth: 960,
     minHeight: 620,
-    title: 'NotasALX',
+    title: 'NotaLX',
     icon: iconPath,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -38,7 +38,7 @@ function startReminderScheduler() {
       for (const rem of due) {
         if (Notification.isSupported()) {
           const notif = new Notification({
-            title: `NotasALX — Recordatorio`,
+            title: `NotaLX — Recordatorio`,
             body: `${rem.title}\nNota: ${rem.note_title}`,
             icon: iconPath
           });
@@ -193,16 +193,16 @@ function registerIpcHandlers() {
   // Full Backup to Folder (DB + Attachments)
   ipcMain.handle('backup:export', async () => {
     const res = await dialog.showOpenDialog(mainWindow, {
-      title: 'Selecciona la carpeta destino para el respaldo de NotasALX',
+      title: 'Selecciona la carpeta destino para el respaldo de NotaLX',
       properties: ['openDirectory', 'createDirectory']
     });
     if (res.canceled || !res.filePaths.length) return { canceled: true };
 
     const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-    const destDir = path.join(res.filePaths[0], `NotasALX_Backup_${stamp}`);
+    const destDir = path.join(res.filePaths[0], `NotaLX_Backup_${stamp}`);
     fs.mkdirSync(destDir, { recursive: true });
 
-    await db.db.backup(path.join(destDir, 'notasalx.db'));
+    await db.db.backup(path.join(destDir, 'notalx.db'));
     const destAttach = path.join(destDir, 'attachments');
     fs.mkdirSync(destAttach, { recursive: true });
     if (fs.existsSync(db.attachmentsDir)) {
@@ -220,7 +220,7 @@ function registerIpcHandlers() {
   });
 }
 
-app.setAppUserModelId('com.notasalx.app');
+app.setAppUserModelId('com.notalx.app');
 
 app.whenReady().then(() => {
   db = new NotasDatabase(app.getPath('userData'));

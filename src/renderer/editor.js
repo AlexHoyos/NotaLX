@@ -1,4 +1,4 @@
-// Editor de bloques de NotasALX: Texto (+ [[links]] y URLs), Mermaid offline, Lienzo Vectorial e Imágenes
+// Editor de bloques de NotaLX: Texto (+ [[links]] y URLs), Mermaid offline, Lienzo Vectorial e Imágenes
 window.NoteEditor = (function () {
   let mermaidReady = false;
   let mermaidCounter = 0;
@@ -165,7 +165,7 @@ window.NoteEditor = (function () {
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         URL.revokeObjectURL(url);
         const a = document.createElement('a');
-        a.download = 'diagrama-notasalx.png';
+        a.download = 'diagrama-notalx.png';
         a.href = canvas.toDataURL('image/png');
         a.click();
       };
@@ -423,7 +423,7 @@ window.NoteEditor = (function () {
         ctx.drawImage(im, 0, 0, c.width, c.height);
         URL.revokeObjectURL(url);
         const a = document.createElement('a');
-        a.download = 'diagrama-notasalx.png';
+        a.download = 'diagrama-notalx.png';
         a.href = c.toDataURL('image/png');
         a.click();
       };

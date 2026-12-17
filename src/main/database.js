@@ -20,11 +20,11 @@ const DEFAULT_THEME = {
 
 class NotasDatabase {
   constructor(userDataPath) {
-    this.dataDir = path.join(userDataPath, 'NotasALX_Data');
+    this.dataDir = path.join(userDataPath, 'NotaLX_Data');
     this.attachmentsDir = path.join(this.dataDir, 'attachments');
     fs.mkdirSync(this.attachmentsDir, { recursive: true });
 
-    this.dbPath = path.join(this.dataDir, 'notasalx.db');
+    this.dbPath = path.join(this.dataDir, 'notalx.db');
     this.db = new Database(this.dbPath);
     this.db.pragma('journal_mode = WAL');
     this.db.pragma('foreign_keys = ON');
@@ -171,14 +171,14 @@ class NotasDatabase {
           id: uuidv4(),
           type: 'text',
           content:
-            '¡Bienvenido a NotasALX! Esta es tu aplicación de notas offline para Windows.\n\n' +
+            '¡Bienvenido a NotaLX! Esta es tu aplicación de notas offline para Windows.\n\n' +
             'Puedes escribir enlaces internos con [[Guía de Atajos]] o enlaces externos como https://mermaid.js.org\n' +
             'También puedes agregar #tags, crear TODOs, configurar recordatorios nativos de Windows y personalizar todos los colores desde el menú de Configuración.'
         },
         {
           id: uuidv4(),
           type: 'mermaid',
-          code: 'flowchart LR\n  A[Idea Rápida] --> B[Nota en NotasALX]\n  B --> C{Organizar}\n  C -->|Carpetas| D[Jerarquía]\n  C -->|Tags & Enlaces| E[Grafo de Relaciones]',
+          code: 'flowchart LR\n  A[Idea Rápida] --> B[Nota en NotaLX]\n  B --> C{Organizar}\n  C -->|Carpetas| D[Jerarquía]\n  C -->|Tags & Enlaces| E[Grafo de Relaciones]',
           viewMode: 'both'
         }
       ];
@@ -186,7 +186,7 @@ class NotasDatabase {
       this.createNote({
         id: welcomeId,
         folder_id: folderId,
-        title: 'Bienvenida a NotasALX',
+        title: 'Bienvenida a NotaLX',
         content_json: JSON.stringify(sampleBlocks),
         status: 'fijada'
       });
@@ -197,7 +197,7 @@ class NotasDatabase {
           id: uuidv4(),
           type: 'text',
           content:
-            'Atajos útiles:\n- Ctrl + N: Crear nota nueva al instante\n- Ctrl + K: Abrir el buscador universal (modos AND / OR)\n- Escribe [[ en cualquier bloque de texto para enlazar otra nota como [[Bienvenida a NotasALX]]'
+            'Atajos útiles:\n- Ctrl + N: Crear nota nueva al instante\n- Ctrl + K: Abrir el buscador universal (modos AND / OR)\n- Escribe [[ en cualquier bloque de texto para enlazar otra nota como [[Bienvenida a NotaLX]]'
         }
       ];
       this.createNote({
@@ -217,7 +217,7 @@ class NotasDatabase {
 
       this.createTodo({
         note_id: welcomeId,
-        text: 'Personalizar los colores de NotasALX en Configuración',
+        text: 'Personalizar los colores de NotaLX en Configuración',
         priority: 'media',
         due_date: null
       });

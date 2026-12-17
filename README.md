@@ -1,4 +1,4 @@
-# NotasALX (Windows Offline)
+# NotaLX (Windows Offline)
 
 Aplicación personal de notas **100% offline para Windows**, construida con **Electron**, **SQLite + FTS5** (`better-sqlite3`), **Mermaid local**, **Lienzo Vectorial SVG**, **Notificaciones nativas de Windows** y **Grafo de Relaciones** interactivo.
 
@@ -22,7 +22,7 @@ Aplicación personal de notas **100% offline para Windows**, construida con **El
 ---
 
 ## Cómo ejecutar en modo desarrollo
-Abre una terminal (**PowerShell** o **CMD**) dentro de la carpeta `NotasALX`:
+Abre una terminal (**PowerShell** o **CMD**) dentro de la carpeta `NotaLX`:
 
 ```powershell
 npm install
@@ -32,7 +32,7 @@ npm start
 ---
 
 ## Cómo compilar para generar el ejecutable `.exe` en Windows
-Desde la misma terminal dentro de la carpeta `NotasALX`:
+Desde la misma terminal dentro de la carpeta `NotaLX`:
 
 ### Opción 1: Generar Instalador + Versión Portable (recomendado)
 ```powershell
@@ -50,16 +50,16 @@ npm run build:installer
 ```
 
 Al terminar, encontrarás los ejecutables en la carpeta **`dist/`**:
-- `dist/NotasALX-Setup-1.0.0.exe` — Instalador clásico de Windows con acceso directo en Escritorio y Menú Inicio (con ícono de cuaderno).
-- `dist/NotasALX-Portable-1.0.0.exe` — Ejecutable directo sin necesidad de instalar.
+- `dist/NotaLX-Setup-1.0.0.exe` — Instalador clásico de Windows con acceso directo en Escritorio y Menú Inicio (con ícono de cuaderno).
+- `dist/NotaLX-Portable-1.0.0.exe` — Ejecutable directo sin necesidad de instalar.
 
 ---
 
 ## ¿Dónde se guardan mis notas offline?
 Todas tus notas, carpetas, tags, TODOs, recordatorios, colores y archivos adjuntos se almacenan localmente en tu PC en:
 ```text
-%APPDATA%\notasalx\NotasALX_Data\
-├── notasalx.db
+%APPDATA%\notalx\NotaLX_Data\
+├── notalx.db
 └── attachments\
 ```
 También puedes crear copias de seguridad en cualquier momento desde **🎨 Colores y Respaldo → Crear Respaldo Completo**.

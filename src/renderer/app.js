@@ -1,4 +1,4 @@
-// Controlador principal de NotasALX
+// Controlador principal de NotaLX
 (function () {
   const state = {
     currentView: 'notes',
@@ -57,7 +57,7 @@
     // Primera vez: todas las carpetas expandidas
     if (!state.expanded) {
       let saved = null;
-      try { saved = JSON.parse(localStorage.getItem('notasalx.expanded')); } catch { /* ignore */ }
+      try { saved = JSON.parse(localStorage.getItem('notalx.expanded')); } catch { /* ignore */ }
       state.expanded = new Set(Array.isArray(saved) ? saved : state.folders.map((f) => f.id));
     }
     populateFolderSelects();
@@ -65,7 +65,7 @@
   }
 
   function saveExpanded() {
-    localStorage.setItem('notasalx.expanded', JSON.stringify([...state.expanded]));
+    localStorage.setItem('notalx.expanded', JSON.stringify([...state.expanded]));
   }
 
   function expandAncestors(folderId) {
@@ -230,7 +230,7 @@
   async function refreshNotesList() {
     if (!state.expanded) {
       let saved = null;
-      try { saved = JSON.parse(localStorage.getItem('notasalx.expanded')); } catch { /* ignore */ }
+      try { saved = JSON.parse(localStorage.getItem('notalx.expanded')); } catch { /* ignore */ }
       state.expanded = new Set(Array.isArray(saved) ? saved : state.folders.map((f) => f.id));
     }
     state.notes = await window.notasAPI.listNotes({
@@ -664,7 +664,7 @@
 
     // Secciones colapsables del menú lateral (Vistas, Estados, Etiquetas)
     document.querySelectorAll('.nav-section[data-collapse-key]').forEach((sec) => {
-      const key = 'notasalx.collapse.' + sec.dataset.collapseKey;
+      const key = 'notalx.collapse.' + sec.dataset.collapseKey;
       if (localStorage.getItem(key) === '1') sec.classList.add('collapsed');
       const lbl = sec.querySelector(':scope > .nav-label');
       lbl.onclick = () => {
