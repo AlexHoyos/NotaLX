@@ -1,0 +1,67 @@
+{
+  "name": "notalx",
+  "productName": "NotaLX",
+  "version": "1.0.0",
+  "description": "Aplicación personal de notas offline para Windows con SQLite FTS5, diagramas Mermaid, lienzo vectorial, TODOs, recordatorios nativos y grafo de relaciones.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "electron-builder install-app-deps",
+    "build:win": "electron-builder --win",
+    "build:installer": "electron-builder --win nsis",
+    "build:portable": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "mermaid": "^11.4.0",
+    "uuid": "^10.0.0"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.notalx.app",
+    "productName": "NotaLX",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "NotaLX",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "NotaLX-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "NotaLX-Portable-${version}.exe"
+    }
+  }
+}

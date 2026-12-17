@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotaLX</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR / MENÚ PRINCIPAL -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-icon icon-slot" data-icon="notebook"></span>
+        <div class="brand-text">
+          <span class="brand-name">NotaLX</span>
+          <span class="brand-sub">Offline · Windows</span>
+        </div>
+        <button id="btnToggleSidebar" class="sidebar-toggle-btn" title="Colapsar menú lateral">
+          <span class="icon-slot" data-icon="panelLeft"></span>
+        </button>
+      </div>
+
+      <button class="btn-primary full-width btn-new-note" id="btnNewNote" title="Crear nueva nota (Ctrl+N)">
+        <span class="icon-slot" data-icon="plus"></span>
+        <span class="nav-text">Nueva nota</span>
+      </button>
+
+      <nav class="nav-section" data-collapse-key="vistas">
+        <div class="nav-label collapsible">Vistas</div>
+        <button class="nav-item active" data-view="notes" title="Notas">
+          <span class="icon-slot" data-icon="notes"></span>
+          <span class="nav-text">Notas</span>
+        </button>
+        <button class="nav-item" data-view="todos" title="TODOs">
+          <span class="icon-slot" data-icon="todos"></span>
+          <span class="nav-text">TODOs</span>
+        </button>
+        <button class="nav-item" data-view="reminders" title="Recordatorios">
+          <span class="icon-slot" data-icon="reminders"></span>
+          <span class="nav-text">Recordatorios</span>
+        </button>
+        <button class="nav-item" data-view="indicators" title="Indicadores">
+          <span class="icon-slot" data-icon="indicators"></span>
+          <span class="nav-text">Indicadores</span>
+        </button>
+        <button class="nav-item" data-view="graph" title="Grafo de Relaciones">
+          <span class="icon-slot" data-icon="graph"></span>
+          <span class="nav-text">Grafo de Relaciones</span>
+        </button>
+        <button class="nav-item" data-view="settings" title="Colores y Respaldo">
+          <span class="icon-slot" data-icon="settings"></span>
+          <span class="nav-text">Colores y Respaldo</span>
+        </button>
+      </nav>
+
+      <div class="nav-section" id="statusFilters" data-collapse-key="estados">
+        <div class="nav-label collapsible">Estados</div>
+        <button class="nav-sub active" data-status="all_active" title="Todas activas">
+          <span class="icon-slot" data-icon="layers"></span>
+          <span class="nav-text">Todas activas</span>
+        </button>
+        <button class="nav-sub" data-status="fijada" title="Fijadas">
+          <span class="icon-slot" data-icon="pin"></span>
+          <span class="nav-text">Fijadas</span>
+        </button>
+        <button class="nav-sub" data-status="archivada" title="Archivadas">
+          <span class="icon-slot" data-icon="archive"></span>
+          <span class="nav-text">Archivadas</span>
+        </button>
+        <button class="nav-sub" data-status="papelera" title="Papelera">
+          <span class="icon-slot" data-icon="trash"></span>
+          <span class="nav-text">Papelera</span>
+        </button>
+      </div>
+
+      <div class="nav-section tags-section" data-collapse-key="tags">
+        <div class="nav-label collapsible">Etiquetas (#tags)</div>
+        <div id="sidebarTags" class="sidebar-tags"></div>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-area">
+      <!-- BARRA SUPERIOR DE BÚSQUEDA UNIVERSAL -->
+      <header class="topbar">
+        <div class="search-box">
+          <span class="search-icon icon-slot" data-icon="search"></span>
+          <input
+            type="text"
+            id="globalSearchInput"
+            placeholder="Buscar en todas las notas... (Ctrl+K)"
+            autocomplete="off"
+          />
+          <div class="search-mode-toggle" title="Modo de coincidencia FTS5">
+            <button id="modeAndBtn" class="mode-btn active" data-mode="AND">AND (Todas)</button>
+            <button id="modeOrBtn" class="mode-btn" data-mode="OR">OR (Alguna)</button>
+          </div>
+          <button id="btnToggleSearchFilters" class="btn-ghost btn-sm">Filtros ▾</button>
+          <button id="btnClearSearch" class="btn-ghost btn-sm hidden">✕</button>
+        </div>
+        <div class="topbar-right">
+          <span id="autosaveStatus" class="autosave-badge">Listo</span>
+        </div>
+      </header>
+
+      <!-- FILTROS AVANZADOS DE BÚSQUEDA -->
+      <div id="searchFiltersBar" class="search-filters-bar hidden">
+        <label>
+          Carpeta:
+          <select id="searchFilterFolder"><option value="">Todas</option></select>
+        </label>
+        <label>
+          Tag:
+          <select id="searchFilterTag"><option value="">Todos</option></select>
+        </label>
+        <label>
+          Desde:
+          <input type="date" id="searchFilterFrom" />
+        </label>
+        <label>
+          Hasta:
+          <input type="date" id="searchFilterTo" />
+        </label>
+        <button id="btnApplySearchFilters" class="btn-primary btn-sm">Aplicar</button>
+      </div>
+
+      <!-- PANEL DE RESULTADOS DE BÚSQUEDA UNIVERSAL -->
+      <div id="searchResultsOverlay" class="search-results-overlay hidden">
+        <div class="search-results-header">
+          <span id="searchResultsCount">0 resultados</span>
+          <button id="btnCloseSearchResults" class="btn-ghost btn-sm">Cerrar (Esc)</button>
+        </div>
+        <div id="searchResultsList" class="search-results-list"></div>
+      </div>
+
+      <!-- CONTENEDOR DE VISTAS -->
+      <main class="workspace">
+        <!-- VISTA 1: LISTA DE NOTAS + EDITOR -->
+        <section id="view-notes" class="view-panel active notes-layout">
+          <div class="notes-list-pane">
+            <div class="pane-header">
+              <h3 id="notesListTitle">Todas las notas</h3>
+              <span id="notesCountBadge" class="count-pill">0</span>
+              <span class="pane-header-actions">
+                <button class="icon-btn-sm" id="btnNewRootFolder" title="Nueva carpeta"><span class="icon-slot" data-icon="folderPlus"></span></button>
+                <button class="icon-btn-sm" id="btnCollapseAll" title="Colapsar todas las carpetas"><span class="icon-slot" data-icon="collapseAll"></span></button>
+              </span>
+            </div>
+            <div id="notesList" class="notes-list"></div>
+          </div>
+
+          <div class="editor-pane" id="editorPane">
+            <div id="emptyEditorState" class="empty-state">
+              <div class="empty-icon icon-slot" data-icon="notebook"></div>
+              <h2>Selecciona o crea una nota</h2>
+              <p>Usa <strong>Ctrl + N</strong> para crear una hoja nueva al instante o <strong>Ctrl + K</strong> para buscar.</p>
+              <button class="btn-primary inline-icon-btn" id="btnEmptyNewNote"><span class="icon-slot" data-icon="plus"></span> Nueva nota</button>
+            </div>
+
+            <div id="activeEditorContainer" class="active-editor hidden">
+              <!-- Cabecera del Editor -->
+              <div class="editor-toolbar">
+                <div class="editor-meta-left">
+                  <select id="noteFolderSelect" class="select-sm" title="Mover a carpeta">
+                    <option value="">Sin carpeta</option>
+                  </select>
+                  <button id="btnPinNote" class="btn-ghost btn-sm inline-icon-btn" title="Fijar / Desfijar"><span class="icon-slot" data-icon="pin"></span> Fijar</button>
+                  <button id="btnArchiveNote" class="btn-ghost btn-sm inline-icon-btn" title="Archivar"><span class="icon-slot" data-icon="archive"></span> Archivar</button>
+                  <button id="btnTrashNote" class="btn-ghost btn-sm danger-text inline-icon-btn" title="Enviar a papelera"><span class="icon-slot" data-icon="trash"></span> Papelera</button>
+                </div>
+                <div class="editor-meta-right">
+                  <button id="btnExportMd" class="btn-ghost btn-sm inline-icon-btn" title="Exportar como Markdown"><span class="icon-slot" data-icon="download"></span> .MD</button>
+                  <button id="btnExportPdf" class="btn-ghost btn-sm inline-icon-btn" title="Exportar como PDF"><span class="icon-slot" data-icon="download"></span> PDF</button>
+                </div>
+              </div>
+
+              <!-- Título -->
+              <input
+                type="text"
+                id="noteTitleInput"
+                class="note-title-input"
+                placeholder="Título de la nota..."
+              />
+
+              <!-- Barra de Tags de la Nota -->
+              <div class="note-tags-bar">
+                <div id="noteTagsList" class="note-tags-list"></div>
+                <div class="add-tag-inline">
+                  <input type="text" id="newTagInput" placeholder="+ #tag y Enter" />
+                </div>
+              </div>
+
+              <!-- Barra para Insertar Bloques -->
+              <div class="insert-blocks-bar">
+                <span class="insert-label">Insertar bloque:</span>
+                <button class="btn-chip" id="btnAddTextBlock"><span class="icon-slot" data-icon="text"></span> Texto</button>
+                <button class="btn-chip" id="btnAddMermaidBlock"><span class="icon-slot" data-icon="mermaid"></span> Diagrama Mermaid</button>
+                <button class="btn-chip" id="btnAddCanvasBlock"><span class="icon-slot" data-icon="canvas"></span> Lienzo Vectorial</button>
+                <button class="btn-chip" id="btnAddTableBlock"><span class="icon-slot" data-icon="table"></span> Tabla</button>
+                <button class="btn-chip" id="btnAddImageBlock"><span class="icon-slot" data-icon="image"></span> Imagen</button>
+                <button class="btn-chip" id="btnAddTodoBlock"><span class="icon-slot" data-icon="todos"></span> TODO</button>
+                <button class="btn-chip" id="btnAddReminderBlock"><span class="icon-slot" data-icon="reminders"></span> Recordatorio</button>
+                <button class="btn-chip" id="btnAddIndicatorBlock"><span class="icon-slot" data-icon="indicators"></span> Indicador</button>
+                <button class="btn-chip" id="btnAddLinkBlock"><span class="icon-slot" data-icon="link"></span> Enlace</button>
+                <span class="hint-text">Tip: pega imágenes con Ctrl+V o enlaza notas escribiendo <code>[[</code></span>
+              </div>
+
+              <!-- Contenedor de Bloques -->
+              <div id="blocksContainer" class="blocks-container"></div>
+
+              <!-- Backlinks -->
+              <div class="backlinks-card">
+                <h4 class="heading-with-icon"><span class="icon-slot" data-icon="link"></span> Referencias inversas (Backlinks)</h4>
+                <div id="noteBacklinksList" class="backlinks-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 2: TODOS CONSOLIDADOS -->
+        <section id="view-todos" class="view-panel module-view">
+          <div class="module-header">
+            <h2 class="heading-with-icon"><span class="icon-slot" data-icon="todos"></span> Apartado Global de TODOs</h2>
+            <div class="module-filters">
+              <select id="todosFilterStatus">
+                <option value="all">Todos los estados</option>
+                <option value="pending" selected>Pendientes</option>
+                <option value="completed">Completados</option>
+              </select>
+              <select id="todosFilterFolder"><option value="">Todas las carpetas</option></select>
+              <select id="todosFilterTag"><option value="">Todos los tags</option></select>
+            </div>
+          </div>
+          <div id="globalTodosList" class="module-list"></div>
+        </section>
+
+        <!-- VISTA 3: RECORDATORIOS -->
+        <section id="view-reminders" class="view-panel module-view">
+          <div class="module-header">
+            <h2 class="heading-with-icon"><span class="icon-slot" data-icon="reminders"></span> Agenda de Recordatorios (Notificaciones Windows)</h2>
+            <button id="btnRefreshReminders" class="btn-ghost btn-sm inline-icon-btn"><span class="icon-slot" data-icon="refresh"></span> Actualizar</button>
+          </div>
+          <div id="globalRemindersContainer" class="reminders-groups"></div>
+        </section>
+
+        <!-- VISTA: INDICADORES -->
+        <section id="view-indicators" class="view-panel module-view">
+          <div class="module-header">
+            <h2 class="heading-with-icon"><span class="icon-slot" data-icon="indicators"></span> Indicadores</h2>
+          </div>
+          <div id="indicatorsRoot"></div>
+        </section>
+
+        <!-- VISTA 4: GRAFO DE RELACIONES -->
+        <section id="view-graph" class="view-panel module-view graph-view">
+          <div class="module-header">
+            <h2 class="heading-with-icon"><span class="icon-slot" data-icon="graph"></span> Grafo de Relaciones</h2>
+            <div class="module-filters">
+              <select id="graphFilterFolder"><option value="">Todas las carpetas</option></select>
+              <select id="graphFilterTag"><option value="">Todos los tags</option></select>
+              <label class="checkbox-label">
+                <input type="checkbox" id="graphShowTagNodes" /> Mostrar tags como nodos
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="graphShowSharedTags" checked /> Aristas por tags compartidos
+              </label>
+              <button id="btnResetGraphZoom" class="btn-ghost btn-sm">Centrar</button>
+            </div>
+          </div>
+          <div class="graph-canvas-wrap">
+            <canvas id="graphCanvas"></canvas>
+            <div class="graph-legend">
+              <span><strong>Clic</strong> en un nodo para abrir la nota · <strong>Arrastrar</strong> para mover · <strong>Rueda</strong> para zoom</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISTA 5: CONFIGURACIÓN DE COLORES Y RESPALDOS -->
+        <section id="view-settings" class="view-panel module-view">
+          <div class="module-header">
+            <h2 class="heading-with-icon"><span class="icon-slot" data-icon="settings"></span> Personalización de Colores y Respaldos</h2>
+          </div>
+
+          <div class="settings-grid">
+            <div class="settings-card">
+              <h3>Temas Rápidos (Presets)</h3>
+              <div class="presets-row" id="themePresetsRow"></div>
+
+              <h3 style="margin-top: 20px;">Colores Personalizados</h3>
+              <div class="color-pickers-grid" id="colorPickersGrid"></div>
+
+              <div class="settings-actions">
+                <button id="btnSaveTheme" class="btn-primary">Guardar Colores</button>
+                <button id="btnResetTheme" class="btn-ghost">Restablecer predeterminados</button>
+              </div>
+            </div>
+
+            <div class="settings-card">
+              <h3>Colores Individuales por #Tag</h3>
+              <p class="muted">Asigna un color específico a cada etiqueta de tus notas.</p>
+              <div id="tagColorsManager" class="tag-colors-manager"></div>
+
+              <h3 style="margin-top: 24px;">Portabilidad y Respaldo Offline</h3>
+              <p class="muted">Exporta una copia completa de tu base de datos SQLite y todos los archivos adjuntos a cualquier carpeta local o USB.</p>
+              <button id="btnExportBackup" class="btn-primary inline-icon-btn"><span class="icon-slot" data-icon="save"></span> Crear Respaldo Completo</button>
+              <div id="backupStatusMsg" class="muted" style="margin-top: 8px;"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MENÚ FLOTANTE DE AUTOCOMPLETADO [[ -->
+  <div id="wikiLinkPopup" class="wikilink-popup hidden"></div>
+
+  <!-- MODAL SIMPLE PARA CREAR/RENOMBRAR CARPETA -->
+  <div id="promptModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="promptModalTitle">Nueva carpeta</h3>
+      <input type="text" id="promptModalInput" placeholder="Nombre..." />
+      <div class="modal-actions">
+        <button id="promptModalCancel" class="btn-ghost">Cancelar</button>
+        <button id="promptModalOk" class="btn-primary">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="icons.js"></script>
+  <script src="dialogs.js"></script>
+  <script src="canvas-block.js"></script>
+  <script src="indicators.js"></script>
+  <script src="editor.js"></script>
+  <script src="graph.js"></script>
+  <script src="views.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
