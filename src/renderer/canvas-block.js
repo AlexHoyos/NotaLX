@@ -47,8 +47,8 @@ window.VectorCanvasBlock = (function () {
     }
 
     const imgBtn = document.createElement('button');
-    imgBtn.className = 'btn-ghost btn-sm';
-    imgBtn.textContent = '🖼️ +Img';
+    imgBtn.className = 'btn-ghost btn-sm inline-icon-btn';
+    imgBtn.append(window.AppIcons.el('image'), document.createTextNode('+Img'));
     imgBtn.onclick = async () => {
       const saved = await window.notasAPI.pickImage(noteId);
       if (!saved) return;

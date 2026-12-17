@@ -151,19 +151,22 @@
     chev.textContent = isOpen ? '▾' : '▸';
     const label = document.createElement('span');
     label.className = 'tree-label';
-    label.textContent = `${isOpen ? '📂' : '📁'} ${f.name}`;
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = f.name;
+    label.append(window.AppIcons.el(isOpen ? 'folderOpen' : 'folder'), nameSpan);
 
     const actions = document.createElement('div');
     actions.className = 'folder-actions';
-    const mk = (txt, title, fn) => {
+    const mk = (txt, title, fn, iconName) => {
       const b = document.createElement('button');
       b.className = 'icon-btn-sm';
-      b.textContent = txt;
+      if (iconName) b.appendChild(window.AppIcons.el(iconName));
+      else b.textContent = txt;
       b.title = title;
       b.onclick = (e) => { e.stopPropagation(); fn(); };
       actions.appendChild(b);
     };
-    mk('📝', 'Nueva nota en esta carpeta', () => { state.folderFilter = f.id; createAndOpenNewNote(); });
+    mk('', 'Nueva nota en esta carpeta', () => { state.folderFilter = f.id; createAndOpenNewNote(); }, 'notes');
     mk('+', 'Crear subcarpeta', async () => {
       const name = await openPromptModal(`Nueva subcarpeta en "${f.name}"`);
       if (name) {
@@ -217,7 +220,9 @@
     row.title = n.plain_text ? n.plain_text.slice(0, 120) : 'Nota vacía';
     const label = document.createElement('span');
     label.className = 'tree-label';
-    label.textContent = `${n.status === 'fijada' ? '📌' : '📝'} ${n.title || 'Sin título'}`;
+    const titleSpan = document.createElement('span');
+    titleSpan.textContent = n.title || 'Sin título';
+    label.append(window.AppIcons.el(n.status === 'fijada' ? 'pin' : 'notes'), titleSpan);
     row.appendChild(label);
     row.onclick = () => openNoteById(n.id);
     row.addEventListener('dragstart', (e) => {
@@ -308,9 +313,9 @@
 
     document.getElementById('noteTitleInput').value = note.title;
     document.getElementById('noteFolderSelect').value = note.folder_id || '';
-    document.getElementById('btnPinNote').textContent = note.status === 'fijada' ? '📌 Desfijar' : '📌 Fijar';
-    document.getElementById('btnArchiveNote').textContent = note.status === 'archivada' ? '📤 Restaurar' : '📦 Archivar';
-    document.getElementById('btnTrashNote').textContent = note.status === 'papelera' ? '🔥 Borrar definitivo' : '🗑️ Papelera';
+    window.AppIcons.setButton(document.getElementById('btnPinNote'), 'pin', note.status === 'fijada' ? 'Desfijar' : 'Fijar');
+    window.AppIcons.setButton(document.getElementById('btnArchiveNote'), note.status === 'archivada' ? 'restore' : 'archive', note.status === 'archivada' ? 'Restaurar' : 'Archivar');
+    window.AppIcons.setButton(document.getElementById('btnTrashNote'), note.status === 'papelera' ? 'flame' : 'trash', note.status === 'papelera' ? 'Borrar definitivo' : 'Papelera');
 
     renderActiveNoteTags();
     // Migración: TODOs/recordatorios existentes sin bloque se muestran como bloques; se descartan bloques huérfanos
@@ -550,7 +555,7 @@
       card.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
           <strong>${r.snippet_title || r.title}</strong>
-          <span class="muted">📁 ${r.folder_name || 'Sin carpeta'} · ${new Date(r.updated_at).toLocaleDateString('es-MX')}</span>
+          <span class="muted">${window.AppIcons.svg('folder')} ${r.folder_name || 'Sin carpeta'} · ${new Date(r.updated_at).toLocaleDateString('es-MX')}</span>
         </div>
         <div style="font-size:13px;color:var(--text-secondary);margin-bottom:6px;">${r.snippet_body || ''}</div>
         <div>${tagsHtml}</div>
@@ -661,6 +666,20 @@
       const nid = e.dataTransfer.getData('text/note-id');
       if (nid) moveNoteToFolder(nid, null);
     });
+
+    // Menú lateral colapsable (modo solo iconos grandes)
+    const sidebarEl = document.getElementById('sidebar');
+    const toggleSidebarBtn = document.getElementById('btnToggleSidebar');
+    const applySidebarCollapsed = (collapsed) => {
+      sidebarEl.classList.toggle('sidebar-collapsed', collapsed);
+      toggleSidebarBtn.title = collapsed ? 'Expandir menú lateral' : 'Colapsar menú lateral';
+      toggleSidebarBtn.innerHTML = `<span class="icon-slot">${window.AppIcons.svg(collapsed ? 'panelRight' : 'panelLeft')}</span>`;
+      localStorage.setItem('notalx.sidebar.collapsed', collapsed ? '1' : '0');
+    };
+    if (localStorage.getItem('notalx.sidebar.collapsed') === '1') {
+      applySidebarCollapsed(true);
+    }
+    toggleSidebarBtn.onclick = () => applySidebarCollapsed(!sidebarEl.classList.contains('sidebar-collapsed'));
 
     // Secciones colapsables del menú lateral (Vistas, Estados, Etiquetas)
     document.querySelectorAll('.nav-section[data-collapse-key]').forEach((sec) => {
@@ -953,6 +972,7 @@
 
   // ==================== BOOTSTRAP ====================
   async function init() {
+    window.AppIcons.hydrate(document);
     state.theme = await window.notasAPI.getTheme();
     window.GlobalViews.applyThemeToDOM(state.theme);
     window.RelationGraph.init(document.getElementById('graphCanvas'), openNoteById);

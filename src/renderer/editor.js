@@ -238,15 +238,15 @@ window.NoteEditor = (function () {
       linksBar.classList.remove('hidden');
       for (const title of internal) {
         const chip = document.createElement('button');
-        chip.className = 'link-chip';
-        chip.textContent = `🔗 [[${title}]]`;
+        chip.className = 'link-chip inline-icon-btn';
+        chip.append(window.AppIcons.el('link'), document.createTextNode(`[[${title}]]`));
         chip.onclick = () => callbacks.onOpenInternalLink(title);
         linksBar.appendChild(chip);
       }
       for (const url of external) {
         const chip = document.createElement('button');
-        chip.className = 'link-chip';
-        chip.textContent = `🌐 ${url.length > 42 ? url.slice(0, 42) + '...' : url}`;
+        chip.className = 'link-chip inline-icon-btn';
+        chip.append(window.AppIcons.el('globe'), document.createTextNode(url.length > 42 ? url.slice(0, 42) + '...' : url));
         chip.onclick = () => window.notasAPI.openExternal(url);
         linksBar.appendChild(chip);
       }
@@ -594,10 +594,12 @@ window.NoteEditor = (function () {
     const box = mkEl('div', 'free-row ind-block');
     body.appendChild(box);
     if (!entry || !def) {
-      box.textContent = '📊 Indicador no disponible (fue eliminado).';
+      box.append(window.AppIcons.el('indicators'), document.createTextNode(' Indicador no disponible (fue eliminado).'));
       return;
     }
-    box.appendChild(mkEl('div', 'ind-title', '📊 ' + def.name));
+    const indTitle = mkEl('div', 'ind-title');
+    indTitle.append(window.AppIcons.el('indicators'), document.createTextNode(def.name));
+    box.appendChild(indTitle);
     const fieldsRow = mkEl('div', 'ind-block-fields');
     box.appendChild(fieldsRow);
     const save = debounce((patch) => window.notasAPI.updateIndicatorEntry(entry.id, patch), 300);
@@ -669,7 +671,8 @@ window.NoteEditor = (function () {
     } else if (block.type === 'reminder') {
       const r = ((note && note.reminders) || []).find((x) => x.id === block.reminder_id);
       if (!r) return;
-      const icon = mkEl('span', 'free-icon', '🔔');
+      const icon = mkEl('span', 'free-icon');
+      icon.appendChild(window.AppIcons.el('reminders'));
       const title = mkEl('input', 'free-input');
       title.type = 'text';
       title.placeholder = 'Descripción de la alerta...';
@@ -699,7 +702,8 @@ window.NoteEditor = (function () {
         row.innerHTML = '';
         const target = (block.target || '').trim();
         const external = /^https?:\/\//i.test(target);
-        const icon = mkEl('span', 'free-icon', !target ? '🔗' : external ? '🌐' : '📄');
+        const icon = mkEl('span', 'free-icon');
+        icon.appendChild(window.AppIcons.el(!target ? 'link' : external ? 'globe' : 'file'));
         if (block.editing) {
           const title = mkEl('input', 'free-input');
           title.type = 'text';

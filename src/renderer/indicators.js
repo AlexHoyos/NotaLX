@@ -32,8 +32,9 @@ window.IndicatorsView = (function () {
     root.innerHTML = '';
 
     const tabs = el('div', 'ind-tabs');
-    for (const [id, label] of [['query', '🔎 Consultar'], ['config', '⚙ Configurar indicadores']]) {
-      const b = el('button', 'btn-ghost btn-sm' + (tab === id ? ' canvas-tool-btn active' : ''), label);
+    for (const [id, iconName, label] of [['query', 'search', 'Consultar'], ['config', 'sliders', 'Configurar indicadores']]) {
+      const b = el('button', 'btn-ghost btn-sm inline-icon-btn' + (tab === id ? ' canvas-tool-btn active' : ''));
+      b.append(window.AppIcons.el(iconName), document.createTextNode(label));
       b.onclick = () => { tab = id; editing = null; render(); };
       tabs.appendChild(b);
     }
@@ -187,7 +188,10 @@ window.IndicatorsView = (function () {
     for (const d of defs) {
       const card = el('div', 'module-row');
       const left = el('div');
-      left.appendChild(el('div', '', '📊 ' + d.name)).style.fontWeight = '600';
+      const titleRow = el('div', 'heading-with-icon');
+      titleRow.style.fontWeight = '600';
+      titleRow.append(window.AppIcons.el('indicators'), document.createTextNode(d.name));
+      left.appendChild(titleRow);
       left.appendChild(el('div', 'muted', d.fields.map((f) => `${f.key === d.delimiter_key ? '◆ ' : ''}${f.label} (${TYPE_LABELS[f.type]})`).join(' · ')));
       const right = el('div');
       right.style.display = 'flex';

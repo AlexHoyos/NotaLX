@@ -133,9 +133,13 @@ window.GlobalViews = (function () {
 
       const meta = document.createElement('div');
       meta.className = 'muted';
-      meta.textContent = `Nota: ${todo.note_title}` +
-        (todo.folder_name ? ` · 📁 ${todo.folder_name}` : '') +
-        (todo.due_date ? ` · 📅 ${todo.due_date}` : '');
+      meta.appendChild(document.createTextNode(`Nota: ${todo.note_title}`));
+      if (todo.folder_name) {
+        meta.append(' · ', window.AppIcons.el('folder'), ` ${todo.folder_name}`);
+      }
+      if (todo.due_date) {
+        meta.append(' · ', window.AppIcons.el('calendar'), ` ${todo.due_date}`);
+      }
 
       textWrap.appendChild(title);
       textWrap.appendChild(meta);
@@ -192,16 +196,17 @@ window.GlobalViews = (function () {
     }
 
     const groups = [
-      { title: '⚠️ Vencidos', items: overdue },
-      { title: '🕒 Próximos', items: upcoming },
-      { title: '✅ Notificados / Pasados', items: past }
+      { icon: 'alert', title: 'Vencidos', items: overdue },
+      { icon: 'clock', title: 'Próximos', items: upcoming },
+      { icon: 'todos', title: 'Notificados / Pasados', items: past }
     ];
 
     for (const g of groups) {
       const sec = document.createElement('div');
       sec.className = 'rem-group';
       const h3 = document.createElement('h3');
-      h3.textContent = `${g.title} (${g.items.length})`;
+      h3.className = 'heading-with-icon';
+      h3.append(window.AppIcons.el(g.icon), document.createTextNode(`${g.title} (${g.items.length})`));
       sec.appendChild(h3);
 
       if (!g.items.length) {
@@ -222,7 +227,10 @@ window.GlobalViews = (function () {
           title.textContent = r.title;
           const meta = document.createElement('div');
           meta.className = 'muted';
-          meta.textContent = `📅 ${new Date(r.remind_at).toLocaleString('es-MX')} · Repetición: ${r.recurrence} · Nota: ${r.note_title}`;
+          meta.append(
+            window.AppIcons.el('calendar'),
+            document.createTextNode(` ${new Date(r.remind_at).toLocaleString('es-MX')} · Repetición: ${r.recurrence} · Nota: ${r.note_title}`)
+          );
           left.appendChild(title);
           left.appendChild(meta);
 

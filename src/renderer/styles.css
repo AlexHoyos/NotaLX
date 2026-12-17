@@ -1184,3 +1184,200 @@ textarea {
 .ind-field.delim .ind-field-label { color: #2563eb; font-weight: 700; }
 .ind-input { border: 1px solid #e2e8f0 !important; border-radius: 4px; padding: 2px 6px; width: 100%; box-sizing: border-box; background: #fff; }
 .ind-input.missing { border-color: #dc2626 !important; background: #fef2f2; }
+
+/* ==================== ICONOS MONOCROMÁTICOS (currentColor) ==================== */
+.app-icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.15em;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.icon-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--text-menu);
+}
+
+.brand-icon .app-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.empty-icon {
+  color: var(--text-secondary);
+}
+
+.empty-icon .app-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.inline-icon-btn,
+.btn-new-note,
+.btn-chip,
+.heading-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-new-note {
+  justify-content: center;
+}
+
+.btn-new-note .app-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.nav-item .app-icon,
+.nav-sub .app-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.tree-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tree-label > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.free-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+
+.free-icon .app-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.ind-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==================== MENÚ LATERAL COLAPSABLE (SOLO ICONOS GRANDES) ==================== */
+.sidebar {
+  transition: width 0.18s ease, min-width 0.18s ease, padding 0.18s ease;
+}
+
+.sidebar-toggle-btn {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: var(--text-menu);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.sidebar-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 1;
+}
+
+.sidebar-toggle-btn .app-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.sidebar.sidebar-collapsed {
+  width: 68px;
+  min-width: 68px;
+  padding: 12px 6px;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar.sidebar-collapsed .brand {
+  width: 100%;
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar.sidebar-collapsed .brand-icon,
+.sidebar.sidebar-collapsed .brand-text,
+.sidebar.sidebar-collapsed .nav-text,
+.sidebar.sidebar-collapsed .nav-label,
+.sidebar.sidebar-collapsed .tags-section {
+  display: none;
+}
+
+.sidebar.sidebar-collapsed .sidebar-toggle-btn {
+  margin-left: 0;
+  width: 46px;
+  height: 46px;
+}
+
+.sidebar.sidebar-collapsed .sidebar-toggle-btn .app-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.sidebar.sidebar-collapsed .btn-new-note {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 10px;
+}
+
+.sidebar.sidebar-collapsed .btn-new-note .app-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.sidebar.sidebar-collapsed .nav-section {
+  width: 100%;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar.sidebar-collapsed #statusFilters {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 10px;
+}
+
+.sidebar.sidebar-collapsed .nav-section.collapsed > .nav-item,
+.sidebar.sidebar-collapsed .nav-section.collapsed > .nav-sub {
+  display: flex;
+}
+
+.sidebar.sidebar-collapsed .nav-item,
+.sidebar.sidebar-collapsed .nav-sub {
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.sidebar.sidebar-collapsed .nav-item .app-icon,
+.sidebar.sidebar-collapsed .nav-sub .app-icon {
+  width: 24px;
+  height: 24px;
+}

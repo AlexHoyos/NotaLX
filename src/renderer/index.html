@@ -11,33 +11,67 @@
     <!-- SIDEBAR / MENÚ PRINCIPAL -->
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <img src="../../assets/icon.png" alt="NotaLX" class="brand-icon" />
+        <span class="brand-icon icon-slot" data-icon="notebook"></span>
         <div class="brand-text">
           <span class="brand-name">NotaLX</span>
           <span class="brand-sub">Offline · Windows</span>
         </div>
+        <button id="btnToggleSidebar" class="sidebar-toggle-btn" title="Colapsar menú lateral">
+          <span class="icon-slot" data-icon="panelLeft"></span>
+        </button>
       </div>
 
-      <button class="btn-primary full-width" id="btnNewNote" title="Crear nueva nota (Ctrl+N)">
-        + Nueva nota
+      <button class="btn-primary full-width btn-new-note" id="btnNewNote" title="Crear nueva nota (Ctrl+N)">
+        <span class="icon-slot" data-icon="plus"></span>
+        <span class="nav-text">Nueva nota</span>
       </button>
 
       <nav class="nav-section" data-collapse-key="vistas">
         <div class="nav-label collapsible">Vistas</div>
-        <button class="nav-item active" data-view="notes">📝 Notas</button>
-        <button class="nav-item" data-view="todos">✅ TODOs</button>
-        <button class="nav-item" data-view="reminders">🔔 Recordatorios</button>
-        <button class="nav-item" data-view="indicators">📊 Indicadores</button>
-        <button class="nav-item" data-view="graph">🕸️ Grafo de Relaciones</button>
-        <button class="nav-item" data-view="settings">🎨 Colores y Respaldo</button>
+        <button class="nav-item active" data-view="notes" title="Notas">
+          <span class="icon-slot" data-icon="notes"></span>
+          <span class="nav-text">Notas</span>
+        </button>
+        <button class="nav-item" data-view="todos" title="TODOs">
+          <span class="icon-slot" data-icon="todos"></span>
+          <span class="nav-text">TODOs</span>
+        </button>
+        <button class="nav-item" data-view="reminders" title="Recordatorios">
+          <span class="icon-slot" data-icon="reminders"></span>
+          <span class="nav-text">Recordatorios</span>
+        </button>
+        <button class="nav-item" data-view="indicators" title="Indicadores">
+          <span class="icon-slot" data-icon="indicators"></span>
+          <span class="nav-text">Indicadores</span>
+        </button>
+        <button class="nav-item" data-view="graph" title="Grafo de Relaciones">
+          <span class="icon-slot" data-icon="graph"></span>
+          <span class="nav-text">Grafo de Relaciones</span>
+        </button>
+        <button class="nav-item" data-view="settings" title="Colores y Respaldo">
+          <span class="icon-slot" data-icon="settings"></span>
+          <span class="nav-text">Colores y Respaldo</span>
+        </button>
       </nav>
 
       <div class="nav-section" id="statusFilters" data-collapse-key="estados">
         <div class="nav-label collapsible">Estados</div>
-        <button class="nav-sub active" data-status="all_active">Todas activas</button>
-        <button class="nav-sub" data-status="fijada">📌 Fijadas</button>
-        <button class="nav-sub" data-status="archivada">📦 Archivadas</button>
-        <button class="nav-sub" data-status="papelera">🗑️ Papelera</button>
+        <button class="nav-sub active" data-status="all_active" title="Todas activas">
+          <span class="icon-slot" data-icon="layers"></span>
+          <span class="nav-text">Todas activas</span>
+        </button>
+        <button class="nav-sub" data-status="fijada" title="Fijadas">
+          <span class="icon-slot" data-icon="pin"></span>
+          <span class="nav-text">Fijadas</span>
+        </button>
+        <button class="nav-sub" data-status="archivada" title="Archivadas">
+          <span class="icon-slot" data-icon="archive"></span>
+          <span class="nav-text">Archivadas</span>
+        </button>
+        <button class="nav-sub" data-status="papelera" title="Papelera">
+          <span class="icon-slot" data-icon="trash"></span>
+          <span class="nav-text">Papelera</span>
+        </button>
       </div>
 
       <div class="nav-section tags-section" data-collapse-key="tags">
@@ -51,7 +85,7 @@
       <!-- BARRA SUPERIOR DE BÚSQUEDA UNIVERSAL -->
       <header class="topbar">
         <div class="search-box">
-          <span class="search-icon">🔍</span>
+          <span class="search-icon icon-slot" data-icon="search"></span>
           <input
             type="text"
             id="globalSearchInput"
@@ -109,8 +143,8 @@
               <h3 id="notesListTitle">Todas las notas</h3>
               <span id="notesCountBadge" class="count-pill">0</span>
               <span class="pane-header-actions">
-                <button class="icon-btn-sm" id="btnNewRootFolder" title="Nueva carpeta">📁+</button>
-                <button class="icon-btn-sm" id="btnCollapseAll" title="Colapsar todas las carpetas">⊟</button>
+                <button class="icon-btn-sm" id="btnNewRootFolder" title="Nueva carpeta"><span class="icon-slot" data-icon="folderPlus"></span></button>
+                <button class="icon-btn-sm" id="btnCollapseAll" title="Colapsar todas las carpetas"><span class="icon-slot" data-icon="collapseAll"></span></button>
               </span>
             </div>
             <div id="notesList" class="notes-list"></div>
@@ -118,10 +152,10 @@
 
           <div class="editor-pane" id="editorPane">
             <div id="emptyEditorState" class="empty-state">
-              <div class="empty-icon">📓</div>
+              <div class="empty-icon icon-slot" data-icon="notebook"></div>
               <h2>Selecciona o crea una nota</h2>
               <p>Usa <strong>Ctrl + N</strong> para crear una hoja nueva al instante o <strong>Ctrl + K</strong> para buscar.</p>
-              <button class="btn-primary" id="btnEmptyNewNote">+ Nueva nota</button>
+              <button class="btn-primary inline-icon-btn" id="btnEmptyNewNote"><span class="icon-slot" data-icon="plus"></span> Nueva nota</button>
             </div>
 
             <div id="activeEditorContainer" class="active-editor hidden">
@@ -131,13 +165,13 @@
                   <select id="noteFolderSelect" class="select-sm" title="Mover a carpeta">
                     <option value="">Sin carpeta</option>
                   </select>
-                  <button id="btnPinNote" class="btn-ghost btn-sm" title="Fijar / Desfijar">📌 Fijar</button>
-                  <button id="btnArchiveNote" class="btn-ghost btn-sm" title="Archivar">📦 Archivar</button>
-                  <button id="btnTrashNote" class="btn-ghost btn-sm danger-text" title="Enviar a papelera">🗑️ Papelera</button>
+                  <button id="btnPinNote" class="btn-ghost btn-sm inline-icon-btn" title="Fijar / Desfijar"><span class="icon-slot" data-icon="pin"></span> Fijar</button>
+                  <button id="btnArchiveNote" class="btn-ghost btn-sm inline-icon-btn" title="Archivar"><span class="icon-slot" data-icon="archive"></span> Archivar</button>
+                  <button id="btnTrashNote" class="btn-ghost btn-sm danger-text inline-icon-btn" title="Enviar a papelera"><span class="icon-slot" data-icon="trash"></span> Papelera</button>
                 </div>
                 <div class="editor-meta-right">
-                  <button id="btnExportMd" class="btn-ghost btn-sm" title="Exportar como Markdown">⬇ .MD</button>
-                  <button id="btnExportPdf" class="btn-ghost btn-sm" title="Exportar como PDF">⬇ PDF</button>
+                  <button id="btnExportMd" class="btn-ghost btn-sm inline-icon-btn" title="Exportar como Markdown"><span class="icon-slot" data-icon="download"></span> .MD</button>
+                  <button id="btnExportPdf" class="btn-ghost btn-sm inline-icon-btn" title="Exportar como PDF"><span class="icon-slot" data-icon="download"></span> PDF</button>
                 </div>
               </div>
 
@@ -160,15 +194,15 @@
               <!-- Barra para Insertar Bloques -->
               <div class="insert-blocks-bar">
                 <span class="insert-label">Insertar bloque:</span>
-                <button class="btn-chip" id="btnAddTextBlock">¶ Texto</button>
-                <button class="btn-chip" id="btnAddMermaidBlock">◇ Diagrama Mermaid</button>
-                <button class="btn-chip" id="btnAddCanvasBlock">✏️ Lienzo Vectorial</button>
-                <button class="btn-chip" id="btnAddTableBlock">▦ Tabla</button>
-                <button class="btn-chip" id="btnAddImageBlock">🖼️ Imagen</button>
-                <button class="btn-chip" id="btnAddTodoBlock">☑ TODO</button>
-                <button class="btn-chip" id="btnAddReminderBlock">🔔 Recordatorio</button>
-                <button class="btn-chip" id="btnAddIndicatorBlock">📊 Indicador</button>
-                <button class="btn-chip" id="btnAddLinkBlock">🔗 Enlace</button>
+                <button class="btn-chip" id="btnAddTextBlock"><span class="icon-slot" data-icon="text"></span> Texto</button>
+                <button class="btn-chip" id="btnAddMermaidBlock"><span class="icon-slot" data-icon="mermaid"></span> Diagrama Mermaid</button>
+                <button class="btn-chip" id="btnAddCanvasBlock"><span class="icon-slot" data-icon="canvas"></span> Lienzo Vectorial</button>
+                <button class="btn-chip" id="btnAddTableBlock"><span class="icon-slot" data-icon="table"></span> Tabla</button>
+                <button class="btn-chip" id="btnAddImageBlock"><span class="icon-slot" data-icon="image"></span> Imagen</button>
+                <button class="btn-chip" id="btnAddTodoBlock"><span class="icon-slot" data-icon="todos"></span> TODO</button>
+                <button class="btn-chip" id="btnAddReminderBlock"><span class="icon-slot" data-icon="reminders"></span> Recordatorio</button>
+                <button class="btn-chip" id="btnAddIndicatorBlock"><span class="icon-slot" data-icon="indicators"></span> Indicador</button>
+                <button class="btn-chip" id="btnAddLinkBlock"><span class="icon-slot" data-icon="link"></span> Enlace</button>
                 <span class="hint-text">Tip: pega imágenes con Ctrl+V o enlaza notas escribiendo <code>[[</code></span>
               </div>
 
@@ -177,7 +211,7 @@
 
               <!-- Backlinks -->
               <div class="backlinks-card">
-                <h4>🔗 Referencias inversas (Backlinks)</h4>
+                <h4 class="heading-with-icon"><span class="icon-slot" data-icon="link"></span> Referencias inversas (Backlinks)</h4>
                 <div id="noteBacklinksList" class="backlinks-list"></div>
               </div>
             </div>
@@ -187,7 +221,7 @@
         <!-- VISTA 2: TODOS CONSOLIDADOS -->
         <section id="view-todos" class="view-panel module-view">
           <div class="module-header">
-            <h2>✅ Apartado Global de TODOs</h2>
+            <h2 class="heading-with-icon"><span class="icon-slot" data-icon="todos"></span> Apartado Global de TODOs</h2>
             <div class="module-filters">
               <select id="todosFilterStatus">
                 <option value="all">Todos los estados</option>
@@ -204,8 +238,8 @@
         <!-- VISTA 3: RECORDATORIOS -->
         <section id="view-reminders" class="view-panel module-view">
           <div class="module-header">
-            <h2>🔔 Agenda de Recordatorios (Notificaciones Windows)</h2>
-            <button id="btnRefreshReminders" class="btn-ghost btn-sm">↻ Actualizar</button>
+            <h2 class="heading-with-icon"><span class="icon-slot" data-icon="reminders"></span> Agenda de Recordatorios (Notificaciones Windows)</h2>
+            <button id="btnRefreshReminders" class="btn-ghost btn-sm inline-icon-btn"><span class="icon-slot" data-icon="refresh"></span> Actualizar</button>
           </div>
           <div id="globalRemindersContainer" class="reminders-groups"></div>
         </section>
@@ -213,7 +247,7 @@
         <!-- VISTA: INDICADORES -->
         <section id="view-indicators" class="view-panel module-view">
           <div class="module-header">
-            <h2>📊 Indicadores</h2>
+            <h2 class="heading-with-icon"><span class="icon-slot" data-icon="indicators"></span> Indicadores</h2>
           </div>
           <div id="indicatorsRoot"></div>
         </section>
@@ -221,7 +255,7 @@
         <!-- VISTA 4: GRAFO DE RELACIONES -->
         <section id="view-graph" class="view-panel module-view graph-view">
           <div class="module-header">
-            <h2>🕸️ Grafo de Relaciones</h2>
+            <h2 class="heading-with-icon"><span class="icon-slot" data-icon="graph"></span> Grafo de Relaciones</h2>
             <div class="module-filters">
               <select id="graphFilterFolder"><option value="">Todas las carpetas</option></select>
               <select id="graphFilterTag"><option value="">Todos los tags</option></select>
@@ -245,7 +279,7 @@
         <!-- VISTA 5: CONFIGURACIÓN DE COLORES Y RESPALDOS -->
         <section id="view-settings" class="view-panel module-view">
           <div class="module-header">
-            <h2>🎨 Personalización de Colores y Respaldos</h2>
+            <h2 class="heading-with-icon"><span class="icon-slot" data-icon="settings"></span> Personalización de Colores y Respaldos</h2>
           </div>
 
           <div class="settings-grid">
@@ -269,7 +303,7 @@
 
               <h3 style="margin-top: 24px;">Portabilidad y Respaldo Offline</h3>
               <p class="muted">Exporta una copia completa de tu base de datos SQLite y todos los archivos adjuntos a cualquier carpeta local o USB.</p>
-              <button id="btnExportBackup" class="btn-primary">💾 Crear Respaldo Completo</button>
+              <button id="btnExportBackup" class="btn-primary inline-icon-btn"><span class="icon-slot" data-icon="save"></span> Crear Respaldo Completo</button>
               <div id="backupStatusMsg" class="muted" style="margin-top: 8px;"></div>
             </div>
           </div>
@@ -293,6 +327,7 @@
     </div>
   </div>
 
+  <script src="icons.js"></script>
   <script src="dialogs.js"></script>
   <script src="canvas-block.js"></script>
   <script src="indicators.js"></script>
